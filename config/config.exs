@@ -38,7 +38,7 @@ config :autumnhoerr, Autumnhoerr.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure esbuild (the version is required)
 config :esbuild,
-  version: "0.17.11",
+  version: "0.28.2",
   autumnhoerr: [
     args:
       ~w(js/app.js --bundle --target=es2017 --outdir=../priv/static/assets --external:/fonts/* --external:/images/*),
@@ -47,7 +47,7 @@ config :esbuild,
   ]
 
 config :dart_sass,
-  version: "1.87.0",
+  version: "1.108.2",
   default: [
     args: ~w(css/app.sass ../priv/static/assets/app.css),
     cd: Path.expand("../assets", __DIR__)
