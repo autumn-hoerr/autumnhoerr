@@ -26,8 +26,9 @@ defmodule Autumnhoerr.Cloudinary do
     transformation =
       options
       |> Enum.sort()
-      |> Enum.map(fn {key, value} -> "#{Keyword.fetch!(@transformations, key)}_#{value}" end)
-      |> Enum.join(",")
+      |> Enum.map_join(",", fn {key, value} ->
+        "#{Keyword.fetch!(@transformations, key)}_#{value}"
+      end)
 
     ["//res.cloudinary.com", cloud_name(), "image/upload", transformation, public_id]
     |> Enum.reject(&(&1 == ""))
