@@ -47,7 +47,7 @@ config :esbuild,
   ]
 
 config :dart_sass,
-  version: "1.108.2",
+  version: "1.109.0",
   default: [
     args: ~w(css/app.sass ../priv/static/assets/app.css),
     cd: Path.expand("../assets", __DIR__)
